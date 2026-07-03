@@ -1,13 +1,22 @@
 package config
 
-import "github.com/ilyakaznacheev/cleanenv"
+import (
+	"github.com/ilyakaznacheev/cleanenv"
+)
 
 type Config struct {
-	Mode           int    `yaml:"mode"`
+	Mode           Mode   `yaml:"mode"`
 	VirtualAddress string `yaml:"virtual_address"`
 	ListenPort     int    `yaml:"listen_port"`
 	Endpoint       string `yaml:"endpoint"`
 }
+
+type Mode string
+
+const (
+	ModeServer Mode = "server"
+	ModeClient Mode = "client"
+)
 
 func MustLoad() *Config {
 	var cfg Config

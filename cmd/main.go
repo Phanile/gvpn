@@ -7,6 +7,7 @@ import (
 	"os/signal"
 	"syscall"
 
+	"github.com/Phanile/gvpn/internal/app"
 	"github.com/Phanile/gvpn/internal/config"
 )
 
@@ -18,8 +19,10 @@ func main() {
 
 	cfg := config.MustLoad()
 
-	fmt.Println("config data mode:" + fmt.Sprint(cfg.Mode))
-	fmt.Println("config data virtual address:" + fmt.Sprint(cfg.VirtualAddress))
+	app.Run(ctx, cfg)
+
+	fmt.Println("config data mode:" + cfg.Mode)
+	fmt.Println("config data virtual address:" + cfg.VirtualAddress)
 	fmt.Println("config data listen port:" + fmt.Sprint(cfg.ListenPort))
 
 	<-ctx.Done()
